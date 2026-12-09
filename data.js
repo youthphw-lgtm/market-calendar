@@ -45,6 +45,9 @@ window.MARKET_DATA = {
 
   // 일정. items: 'YYYY-MM-DD' 또는 ['YYYY-MM-DD', '대상 기간'] 또는 {d, ref, status, note, time}
   series: [
+    { type: 'huang', cat: 'hear', name: '젠슨 황(엔비디아) 하원 정보위 청문', imp: 3, time: '23:59', tz: 'KST', src: 'hpsci', status: '확정',
+      note: '기밀 청문회라 공개 중계가 없습니다. 시작 시각은 공지되지 않았고, 한국 시간으로는 10일 밤~11일 오전일 수 있습니다.',
+      items: [{ d: '2026-12-10', ref: '비공개', tba: true, checked: '2026-12-09' }] },
     { type: 'fomc', cat: 'fomc', name: 'FOMC 금리 결정', imp: 3, time: '14:00', src: 'fed_cal', status: '잠정',
       note: '성명 14:00, 의장 기자회견은 통상 14:30(미 동부). 2027년 일정은 연준이 "직전 회의에서 확정되기 전까지 잠정"이라고 밝혔고, 점도표(경제전망) 회의 표시는 아직 없습니다.',
       items: [
@@ -123,6 +126,7 @@ window.MARKET_DATA = {
 
   // 날짜가 아직 없는 행사
   undated: [
+    { name: '베선트 재무장관 의회 증언', when: '날짜 미정', note: '상원 은행위원장이 초청 의사를 밝혔다는 11월 19일 보도까지만 확인했고, 확정된 날짜는 찾지 못했습니다(12월 9일 확인).', src: 'bessent' },
     { name: '잭슨홀 경제 심포지엄 2027', when: '통상 8월 하순', note: '캔자스시티 연은 페이지에 2027년 날짜가 아직 없습니다.', src: 'kc_jh' },
     { name: '2027년 12월 소매판매(12월분) 발표일', when: '2028년 1월', note: 'Census가 "추후 공지"로 표시했습니다.', src: 'census_sch' }
   ],
@@ -166,6 +170,8 @@ window.MARKET_DATA = {
   },
 
   sources: {
+    hpsci: { name: '미 하원 정보위원회 보도자료 (12월 4일)', url: 'https://intelligence.house.gov/2026/12/04/nvidias-jensen-huang-set-to-appear-for-classified-hearing-before-house-intel-committee-on-december-10/', what: '젠슨 황 청문 일정' },
+    bessent: { name: 'Washington Examiner (11월 19일)', url: 'https://www.washingtonexaminer.com/news/senate/4809261/tim-scott-call-bessent-testify-lutnick-nvidia-competing-accounts-chip-exports/', what: '재무장관 증언 요청 보도 (날짜 미정)' },
     krx_rule: { name: '한국거래소(KRX) — 둘째 목요일 규칙으로 계산', url: 'https://www.krx.co.kr', what: '한국 옵션만기일 (공식 일정표로는 미확인)' },
     yahoo_ks11: { name: 'Yahoo Finance 코스피(^KS11) 일별 시세', url: 'https://finance.yahoo.com/quote/%5EKS11/history/', what: '코스피 종가 (11월 23일 종가는 Stooq에서 확인)' },
     fred_nasdaq: { name: 'FRED 나스닥 종합지수', url: 'https://fred.stlouisfed.org/series/NASDAQCOM', what: '나스닥 종가 (11월 20일 이후 종가는 Yahoo Finance에서 확인)' },

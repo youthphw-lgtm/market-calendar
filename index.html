@@ -21,19 +21,19 @@
 :root {
   --bg: #F2F4F3; --surface: #FFFFFF; --sunken: #E8ECEA; --line: #D5DBD8;
   --ink: #17211E; --muted: #5A6A64; --accent: #1C6B57; --accent-ink: #FFFFFF; --accent-soft: #DCEBE5;
-  --c-fomc: #1C6B57; --c-price: #B0600A; --c-jobs: #2A5DA6; --c-growth: #6C4BA3; --c-survey: #0B7785; --c-fedetc: #6B7570;
+  --c-fomc: #1C6B57; --c-price: #B0600A; --c-jobs: #2A5DA6; --c-growth: #6C4BA3; --c-survey: #0B7785; --c-fedetc: #6B7570; --c-hear: #A63A6E;
   --warn: #8A5A00; --warn-bg: #F6EAD0; --up: #C4202B; --down: #1B56C0;
   --font: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #111715; --surface: #1A2320; --sunken: #232E2A; --line: #32403B;
   --ink: #E8EEEB; --muted: #9BABA5; --accent: #5FC2A6; --accent-ink: #0C1512; --accent-soft: #1F3A32;
-  --c-fomc: #5FC2A6; --c-price: #E7A04A; --c-jobs: #7FAAEA; --c-growth: #B79BE6; --c-survey: #5CC3D0; --c-fedetc: #9BABA5;
+  --c-fomc: #5FC2A6; --c-price: #E7A04A; --c-jobs: #7FAAEA; --c-growth: #B79BE6; --c-survey: #5CC3D0; --c-fedetc: #9BABA5; --c-hear: #F09ABF;
   --warn: #E9C375; --warn-bg: #3A3018; --up: #FF8078; --down: #7FAEFF; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #111715; --surface: #1A2320; --sunken: #232E2A; --line: #32403B;
   --ink: #E8EEEB; --muted: #9BABA5; --accent: #5FC2A6; --accent-ink: #0C1512; --accent-soft: #1F3A32;
-  --c-fomc: #5FC2A6; --c-price: #E7A04A; --c-jobs: #7FAAEA; --c-growth: #B79BE6; --c-survey: #5CC3D0; --c-fedetc: #9BABA5;
+  --c-fomc: #5FC2A6; --c-price: #E7A04A; --c-jobs: #7FAAEA; --c-growth: #B79BE6; --c-survey: #5CC3D0; --c-fedetc: #9BABA5; --c-hear: #F09ABF;
   --warn: #E9C375; --warn-bg: #3A3018; --up: #FF8078; --down: #7FAEFF; color-scheme: dark }
 
 * { box-sizing: border-box; }
@@ -83,7 +83,7 @@ a { color: var(--accent); }
 .ind .foot b { color: var(--ink); font-weight: 500; }
 .sq { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: var(--c-fedetc); vertical-align: 1px; }
 .c-fomc { background: var(--c-fomc); } .c-price { background: var(--c-price); } .c-jobs { background: var(--c-jobs); }
-.c-growth { background: var(--c-growth); } .c-survey { background: var(--c-survey); } .c-fedetc { background: var(--c-fedetc); }
+.c-growth { background: var(--c-growth); } .c-survey { background: var(--c-survey); } .c-fedetc { background: var(--c-fedetc); } .c-hear { background: var(--c-hear); }
 
 /* 필터 */
 .filters { display: flex; flex-direction: column; gap: 8px; }
@@ -114,7 +114,7 @@ a { color: var(--accent); }
 .ch.soft { background: transparent; box-shadow: inset 0 0 0 1px currentColor; font-weight: 600; }
 .ch.more { background: transparent; color: var(--muted); font-weight: 500; }
 .t-fomc { color: var(--c-fomc); } .t-price { color: var(--c-price); } .t-jobs { color: var(--c-jobs); }
-.t-growth { color: var(--c-growth); } .t-survey { color: var(--c-survey); } .t-fedetc { color: var(--c-fedetc); }
+.t-growth { color: var(--c-growth); } .t-survey { color: var(--c-survey); } .t-fedetc { color: var(--c-fedetc); } .t-hear { color: var(--c-hear); }
 
 /* 일정 목록 */
 .month { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .04em; margin: 8px 0 0; }
@@ -298,7 +298,7 @@ h1 { font-size: 26px; } h2 { font-size: 20px; }
   var $ = function (id) { return document.getElementById(id); };
   if (!D) { $('next').innerHTML = '<div class="note">데이터 파일(data.js)을 불러오지 못했습니다.</div>'; return; }
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
-  var CATS = [['all', '전체'], ['fomc', 'FOMC'], ['price', '물가'], ['jobs', '고용'], ['growth', '성장·소비'], ['survey', 'ISM'], ['fedetc', '의사록'], ['kr', '한국 만기']];
+  var CATS = [['all', '전체'], ['fomc', 'FOMC'], ['price', '물가'], ['jobs', '고용'], ['growth', '성장·소비'], ['survey', 'ISM'], ['fedetc', '의사록'], ['hear', '청문·증언'], ['kr', '한국 만기']];
   var IMPS = [[1, '전체'], [2, '중요 이상'], [3, '핵심만']];
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function p2(n) { return (n < 10 ? '0' : '') + n; }
@@ -331,6 +331,8 @@ h1 { font-size: 26px; } h2 { font-size: 20px; }
       e.sort = k9.getTime();
       e.dn = dayNum(e.ky, e.km, e.kd) - todayNum;
       e.et = kst ? null : a[1] + '/' + a[2] + '(' + DOW[new Date(Date.UTC(a[0], a[1] - 1, a[2])).getUTCDay()] + ') ' + e.time + ' ' + (edt ? 'EDT' : 'EST');
+      // tba: 시각 미정. time은 정렬용이고 날짜는 미국 현지 날짜 그대로 둡니다(tz: 'KST'와 함께 씀).
+      if (e.tba) e.kt = '시각 미정';
       if (e.dn >= 0) events.push(e);
     });
   });
@@ -346,7 +348,7 @@ h1 { font-size: 26px; } h2 { font-size: 20px; }
   var top = events.filter(function (e) { return e.imp === 3; }).slice(0, 5);
   if (top.length) {
     var f = top[0];
-    var h = '<div class="next-hero"><div class="d">' + dlabel(f.dn) + '</div><div class="t"><b>' + esc(f.name) + (f.ref ? ' · ' + esc(f.ref) : '') + '</b><span>한국 ' + kdate(f) + (f.et ? ' · 미 동부 ' + esc(f.et) : '') + '</span></div></div>';
+    var h = '<div class="next-hero"><div class="d">' + dlabel(f.dn) + '</div><div class="t"><b>' + esc(f.name) + (f.ref ? ' · ' + esc(f.ref) : '') + '</b><span>' + (f.tba ? '미국 현지 ' : '한국 ') + kdate(f) + (f.et ? ' · 미 동부 ' + esc(f.et) : '') + '</span></div></div>';
     h += '<div class="next-list" style="margin-top:10px">' + top.slice(1).map(function (e) {
       return '<div><span class="dd">' + dlabel(e.dn) + '</span><span class="nm">' + sq(e.cat) + esc(e.name) + '</span><span class="wh">' + kdate(e) + '</span></div>';
     }).join('') + '</div>';
@@ -375,7 +377,7 @@ h1 { font-size: 26px; } h2 { font-size: 20px; }
     $('chips').innerHTML = CATS.map(function (c) { return '<button class="chip" id="chip-' + c[0] + '" data-cat="' + c[0] + '" aria-pressed="' + (st.cat === c[0]) + '">' + (c[0] === 'all' ? '' : sq(c[0])) + c[1] + '</button>'; }).join('');
     $('seg').innerHTML = IMPS.map(function (c) { return '<button id="imp-' + c[0] + '" data-imp="' + c[0] + '" aria-pressed="' + (st.imp === c[0]) + '">' + c[1] + '</button>'; }).join('');
   }
-  var SHORT = { fomc: 'FOMC', minutes: '의사록', cpi: 'CPI', ppi: 'PPI', pce: 'PCE', jobs: '고용', gdp: 'GDP', retail: '소매', ism_m: 'ISM제', ism_s: 'ISM서', claims: '실업', opex: '만기' };
+  var SHORT = { huang: '젠슨황', fomc: 'FOMC', minutes: '의사록', cpi: 'CPI', ppi: 'PPI', pce: 'PCE', jobs: '고용', gdp: 'GDP', retail: '소매', ism_m: 'ISM제', ism_s: 'ISM서', claims: '실업', opex: '만기' };
   var vm = { y: now.getUTCFullYear(), m: now.getUTCMonth() + 1 }, sel = null;
   var minYM = vm.y * 12 + vm.m, lastEv = events[events.length - 1], maxYM = lastEv ? lastEv.ky * 12 + lastEv.km : minYM;
   // 시세: 거래일별 등락 계산
@@ -458,11 +460,11 @@ h1 { font-size: 26px; } h2 { font-size: 20px; }
       out += '<details class="ev imp' + e.imp + '"><summary>' +
         '<span class="ev-date"><b>' + e.kd + '</b><i>' + DOW[e.kw] + '</i></span>' +
         '<span class="ev-body"><span class="ev-title">' + sq(e.cat) + esc(e.name) + (e.ref ? ' <span class="ref">' + esc(e.ref) + '</span>' : '') + (e.status !== '확정' ? '<span class="tag">잠정</span>' : '') + '</span>' +
-        '<span class="ev-time"><b>' + e.kt + '</b> 한국' + (e.et ? ' · 미 동부 ' + esc(e.et) : ' 시간') + '</span></span>' +
+        '<span class="ev-time"><b>' + e.kt + '</b>' + (e.tba ? ' · 미국 현지 날짜 기준' : ' 한국' + (e.et ? ' · 미 동부 ' + esc(e.et) : ' 시간')) + '</span></span>' +
         '<span class="ev-side">' + pips + '<span class="dday' + (e.dn <= 7 ? ' soon' : '') + '">' + dlabel(e.dn) + '</span></span>' +
         '</summary><div class="ev-more"><span>상태: ' + esc(e.status) + (e.status === '확정' ? ' (기관 공식 일정에 게재)' : '') + '</span>' +
         (e.note ? '<span>' + esc(e.note) + '</span>' : '') +
-        '<span>출처: <a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a> · 확인 ' + esc(D.checked) + '</span></div></details>';
+        '<span>출처: <a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a> · 확인 ' + esc(e.checked || D.checked) + '</span></div></details>';
     });
     $('list').innerHTML = out + '</div>';
   }
