@@ -377,7 +377,7 @@ h1 { font-size: 26px; } h2 { font-size: 20px; }
     $('chips').innerHTML = CATS.map(function (c) { return '<button class="chip" id="chip-' + c[0] + '" data-cat="' + c[0] + '" aria-pressed="' + (st.cat === c[0]) + '">' + (c[0] === 'all' ? '' : sq(c[0])) + c[1] + '</button>'; }).join('');
     $('seg').innerHTML = IMPS.map(function (c) { return '<button id="imp-' + c[0] + '" data-imp="' + c[0] + '" aria-pressed="' + (st.imp === c[0]) + '">' + c[1] + '</button>'; }).join('');
   }
-  var SHORT = { huang: '젠슨황', fomc: 'FOMC', minutes: '의사록', cpi: 'CPI', ppi: 'PPI', pce: 'PCE', jobs: '고용', gdp: 'GDP', retail: '소매', ism_m: 'ISM제', ism_s: 'ISM서', claims: '실업', opex: '만기' };
+  var SHORT = { huang: '젠슨황', lutnick: '상무', fomc: 'FOMC', minutes: '의사록', cpi: 'CPI', ppi: 'PPI', pce: 'PCE', jobs: '고용', gdp: 'GDP', retail: '소매', ism_m: 'ISM제', ism_s: 'ISM서', claims: '실업', opex: '만기' };
   var vm = { y: now.getUTCFullYear(), m: now.getUTCMonth() + 1 }, sel = null;
   var minYM = vm.y * 12 + vm.m, lastEv = events[events.length - 1], maxYM = lastEv ? lastEv.ky * 12 + lastEv.km : minYM;
   // 시세: 거래일별 등락 계산

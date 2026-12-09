@@ -45,6 +45,9 @@ window.MARKET_DATA = {
 
   // 일정. items: 'YYYY-MM-DD' 또는 ['YYYY-MM-DD', '대상 기간'] 또는 {d, ref, status, note, time}
   series: [
+    { type: 'lutnick', cat: 'hear', name: '러트닉 상무장관 상원 은행위 증언', imp: 2, time: '23:59', tz: 'KST', src: 'lutnick', status: '잠정',
+      note: '엔비디아 칩 수출 관련. 12월 10일 공개 청문회 대신 선서 후 비공개로 진행되고 답변은 공개된다고 보도되었습니다. 위원회 공식 일정으로는 확인하지 못했고, 시작 시각은 나와 있지 않습니다.',
+      items: [{ d: '2026-12-17', ref: '비공개', tba: true, checked: '2026-12-09' }] },
     { type: 'huang', cat: 'hear', name: '젠슨 황(엔비디아) 하원 정보위 청문', imp: 3, time: '23:59', tz: 'KST', src: 'hpsci', status: '확정',
       note: '기밀 청문회라 공개 중계가 없습니다. 시작 시각은 공지되지 않았고, 한국 시간으로는 10일 밤~11일 오전일 수 있습니다.',
       items: [{ d: '2026-12-10', ref: '비공개', tba: true, checked: '2026-12-09' }] },
@@ -170,6 +173,7 @@ window.MARKET_DATA = {
   },
 
   sources: {
+    lutnick: { name: 'The Hill (Yahoo 게재, 12월 2일)', url: 'https://www.yahoo.com/news/politics/articles/senate-banking-chair-agrees-move-180258127.html', what: '상무장관 증언 일정 보도' },
     hpsci: { name: '미 하원 정보위원회 보도자료 (12월 4일)', url: 'https://intelligence.house.gov/2026/12/04/nvidias-jensen-huang-set-to-appear-for-classified-hearing-before-house-intel-committee-on-december-10/', what: '젠슨 황 청문 일정' },
     bessent: { name: 'Washington Examiner (11월 19일)', url: 'https://www.washingtonexaminer.com/news/senate/4809261/tim-scott-call-bessent-testify-lutnick-nvidia-competing-accounts-chip-exports/', what: '재무장관 증언 요청 보도 (날짜 미정)' },
     krx_rule: { name: '한국거래소(KRX) — 둘째 목요일 규칙으로 계산', url: 'https://www.krx.co.kr', what: '한국 옵션만기일 (공식 일정표로는 미확인)' },
