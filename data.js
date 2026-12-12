@@ -2,21 +2,21 @@
 // 시각(time)은 모두 미국 동부 시간(ET) 기준이며, 한국 시간 환산은 페이지가 서머타임을 반영해 계산합니다.
 // status: '확정' = 기관 공식 일정에 게재됨 / '잠정' = 기관이 잠정이라 밝혔거나 규칙으로 계산한 날짜
 window.MARKET_DATA = {
-  checked: '2026-12-07',
+  checked: '2026-12-12',
 
   policyRate: {
-    range: '3.75 ~ 4.00%',
-    decided: '2026-10-28',
-    action: '동결',
-    detail: '10월 27–28일 회의에서 목표 범위 유지. 표결 10 대 2, 반대 2명은 0.25%p 인상을 주장.',
+    range: '4.00 ~ 4.25%',
+    decided: '2026-12-09',
+    action: '0.25%p 인상',
+    detail: '12월 8–9일 회의에서 3.75~4.00%에서 0.25%p 올림. 표결 12 대 0(반대 없음). 같은 날 나온 경제전망(점도표)의 연방기금금리 중간값은 2026년 말 4.1%, 2027년 말 4.6%(9월 전망 4.1%).',
     src: 'fed_stmt'
   },
 
   // 최근 발표치. rows: [항목, 최근, 직전]. forecast(시장 예상치)는 확인되면 문자열로 채웁니다.
   indicators: [
-    { key: 'cpi', cat: 'price', name: 'CPI 소비자물가', period: '2026년 10월분', released: '2026-11-10', src: 'bls_cpi_rel', forecast: null,
-      rows: [['전월 대비', '+0.4%', '+0.6%'], ['근원 전월 대비', '+0.3%', '+0.3%'], ['전년 대비', '미발표', '3.7%']],
-      note: '10월 전년 대비 상승률은 BLS가 발표하지 않았습니다(2025년 10월 조사 자료 없음). 3.7%는 9월 전체 항목 수치입니다.' },
+    { key: 'cpi', cat: 'price', name: 'CPI 소비자물가', period: '2026년 11월분', released: '2026-12-10', src: 'bls_cpi_rel', forecast: null,
+      rows: [['전월 대비', '-0.1%', '+0.4%'], ['근원 전월 대비', '+0.2%', '+0.3%'], ['전년 대비', '3.7%', '미발표'], ['근원 전년 대비', '2.9%', '미확인']],
+      note: '에너지 -4.6%(휘발유 -8.6%), 식품 +0.5%(전월 대비, 계절 조정). 10월 전년 대비는 BLS가 발표하지 않았고(2025년 10월 자료 없음), 근원 직전 전년 대비는 이번 발표문에 없습니다. 12월분은 2027년 1월 13일 발표 예정입니다.' },
     { key: 'ppi', cat: 'price', name: 'PPI 생산자물가', period: '2026년 10월분', released: '2026-11-13', src: 'bls_ppi_rel', forecast: null,
       rows: [['전월 대비', '+0.3%', '+1.4%'], ['전년 대비', '6.5%', '6.3%'], ['근원 전월 대비', '+0.5%', '+0.5%'], ['근원 전년 대비', '4.9%', '5.0%']],
       note: '최종수요 기준. 근원은 식품·에너지·무역서비스 제외.' },
@@ -38,9 +38,9 @@ window.MARKET_DATA = {
     { key: 'ism_s', cat: 'survey', name: 'ISM 서비스업 PMI', period: '2026년 11월', released: '2026-12-03', src: 'ism_s_rel', forecast: null,
       rows: [['PMI', '55.8', '54.5']],
       note: '50을 넘으면 확장, 밑돌면 위축을 뜻합니다.' },
-    { key: 'claims', cat: 'jobs', name: '신규 실업수당 청구', period: '11월 28일 주간', released: '2026-12-03', src: 'fred_icsa', forecast: null,
-      rows: [['청구 건수', '18.1만 건', '19.1만 건']],
-      note: '노동부 원자료를 세인트루이스 연은 FRED에서 확인했습니다(계절 조정). 직전 주는 18.9만에서 19.1만 건으로 수정되었습니다.' }
+    { key: 'claims', cat: 'jobs', name: '신규 실업수당 청구', period: '12월 5일 주간', released: '2026-12-10', src: 'fred_icsa', forecast: null,
+      rows: [['청구 건수', '19.3만 건', '18.1만 건']],
+      note: '노동부 원자료를 세인트루이스 연은 FRED에서 확인했습니다(계절 조정). 직전 주 수치는 수정되지 않았습니다.' }
   ],
 
   // 일정. items: 'YYYY-MM-DD' 또는 ['YYYY-MM-DD', '대상 기간'] 또는 {d, ref, status, note, time}
@@ -136,7 +136,7 @@ window.MARKET_DATA = {
 
   unconfirmed: [
     '시장 예상치(컨센서스): 1차 출처에 없어 모든 지표에서 비워 두었습니다.',
-    'CPI 10월 전년 대비 상승률: BLS 미발표(2025년 10월 자료 없음). 근원 CPI 9월 전년 대비도 확인하지 못했습니다.',
+    'CPI 10월 전년 대비 상승률: BLS 미발표(2025년 10월 자료 없음). 근원 CPI 10월 전년 대비는 11월분 발표문에 없어 확인하지 못했습니다.',
     '소매판매 9월 전년 대비: 확인하지 못했습니다. PCE 9월 전년 대비는 9월분 발표 당시 값이며 수정 여부는 확인하지 못했습니다.',
     'FOMC 2027년 일정 전체: 연준이 잠정이라고 밝혔고, 점도표 발표 회의와 기자회견 표시가 아직 없습니다. 12월 회의는 일정표에 없습니다.',
     'FOMC 의사록 공개일: "결정 3주 뒤" 규칙으로 계산했습니다.',
@@ -183,11 +183,12 @@ window.MARKET_DATA = {
     treasury_10y: { name: '미 재무부 일별 국채 금리', url: 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612', what: '10년물 금리 (10월 30일은 FRED DGS10)' },
     fred_vix: { name: 'FRED VIX 변동성 지수 (CBOE)', url: 'https://fred.stlouisfed.org/series/VIXCLS', what: 'VIX 일별 종가 (12월 4일 이후는 Yahoo Finance ^VIX)' },
     fed_cal: { name: '연준 FOMC 일정표', url: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm', what: 'FOMC 2026·2027년 회의일, 의사록 공개 규칙' },
-    fed_stmt: { name: '연준 10월 28일 FOMC 성명', url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm', what: '연방기금금리 목표 범위' },
+    fed_stmt: { name: '연준 12월 9일 FOMC 성명', url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm', what: '연방기금금리 목표 범위, 표결' },
+    fed_sep: { name: '연준 12월 9일 경제전망(점도표)', url: 'https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm', what: '연방기금금리 전망 중간값' },
     bls_cpi_sch: { name: 'BLS CPI 발표 일정', url: 'https://www.bls.gov/schedule/news_release/cpi.htm', what: 'CPI 발표일' },
     bls_ppi_sch: { name: 'BLS PPI 발표 일정', url: 'https://www.bls.gov/schedule/news_release/ppi.htm', what: 'PPI 발표일' },
     bls_jobs_sch: { name: 'BLS 고용보고서 발표 일정', url: 'https://www.bls.gov/schedule/news_release/empsit.htm', what: '고용보고서 발표일' },
-    bls_cpi_rel: { name: 'BLS CPI 10월 보도자료', url: 'https://www.bls.gov/news.release/cpi.nr0.htm', what: 'CPI 수치 (9월 전년 대비는 bls.gov/cpi)' },
+    bls_cpi_rel: { name: 'BLS CPI 11월 보도자료', url: 'https://www.bls.gov/news.release/cpi.nr0.htm', what: 'CPI 수치' },
     bls_ppi_rel: { name: 'BLS PPI 10월 보도자료', url: 'https://www.bls.gov/news.release/ppi.nr0.htm', what: 'PPI 수치' },
     bls_jobs_rel: { name: 'BLS 고용보고서 11월 보도자료', url: 'https://www.bls.gov/news.release/empsit.nr0.htm', what: '비농업 고용, 실업률, 임금' },
     bea_sch: { name: 'BEA 발표 일정 (2026·2027)', url: 'https://www.bea.gov/news/schedule', what: 'GDP, PCE(개인소득/지출) 발표일' },
