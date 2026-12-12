@@ -382,6 +382,8 @@ h1 { font-size: 26px; } h2 { font-size: 20px; }
   var minYM = vm.y * 12 + vm.m, lastEv = events[events.length - 1], maxYM = lastEv ? lastEv.ky * 12 + lastEv.km : minYM;
   // 시세: 거래일별 등락 계산
   var MK = {}, M = D.markets;
+  // VIX는 data.js의 vix.days를 그대로 써서 종가 칸과 달력에도 보여 준다(차트와 같은 자료).
+  if (M && D.vix && D.vix.days && !M.items.some(function (i) { return i.key === 'vix'; })) M.items.push({ key: 'vix', short: 'V', name: 'VIX 변동성', kind: 'vol', src: D.vix.src, days: D.vix.days });
   function sgn(v, dg) { var s = v.toFixed(dg); if (Number(s) === 0) return (0).toFixed(dg); return (v > 0 ? '+' : '') + s; }
   function cls(v) { return Math.abs(v) < 0.005 ? 'flat' : v > 0 ? 'up' : 'down'; }
   function stairTxt(x) { return (x.stair.up ? '상승 ' : '하락 ') + x.stair.n + '단계' + (x.stair.nw ? ' (새 파도)' : ''); }
@@ -410,12 +412,12 @@ h1 { font-size: 26px; } h2 { font-size: 20px; }
       var md = Number(k.slice(5, 7)) + '/' + Number(k.slice(8));
       return '<div class="mkt"><span class="mn">' + esc(it.name) + '</span><b class="' + cls(x.pct) + '">' + sgn(x.pct, 2) + '%</b><span class="mc">' + fclose(x) + (it.kind === 'yield' ? ' · ' + sgn(x.diff, 2) + '%p' : '') + ' · ' + md + ' 종가</span>' + (x.stair ? '<span class="mc">계단식 ' + stairTxt(x) + '</span>' : '') + '</div>';
     }).join('');
-    $('mkt-note').textContent = '전 거래일 종가 대비. 날짜는 각 시장의 현지 거래일입니다. 미국채는 가격이 아니라 금리의 변동이며, 금리가 오르면 채권 가격은 내립니다. 자동으로 갱신되지 않습니다 · 자료 확인 ' + M.checked + ' (한국 시간)';
+    $('mkt-note').textContent = '전 거래일 종가 대비. 날짜는 각 시장의 현지 거래일입니다. 미국채는 가격이 아니라 금리의 변동이며, 금리가 오르면 채권 가격은 내립니다. VIX는 지수 수준의 변화율이며, 오르면 시장이 예상하는 변동성이 커졌다는 뜻입니다. 자동으로 갱신되지 않습니다 · 자료 확인 ' + M.checked + ' (한국 시간)';
   } else { $('h-mkt').parentNode.hidden = true; }
   function dayQuotes(y, m, d) {
     var q = MK[dkey(y, m, d)]; if (!q) return '';
     return '<p class="month">' + y + '년 ' + m + '월 ' + d + '일 시세 (전일 대비)</p><div class="dayq">' + q.map(function (x) {
-      return '<div><span class="qn">' + esc(x.it.name) + (x.stair ? '<br><span class="qc">계단식 ' + stairTxt(x) + '</span>' : '') + '</span><span class="qc">' + fclose(x) + (x.it.kind === 'yield' ? ' (' + sgn(x.diff, 2) + '%p)' : '') + '</span><b class="' + cls(x.pct) + '">' + sgn(x.pct, 2) + '%</b></div>';
+      return '<div><span class="qn">' + esc(x.it.name) + (x.stair ? '<br><span class="qc">계단식 ' + stairTxt(x) + '</span>' : '') + '</span><span class="qc">' + fclose(x) + (x.it.kind === 'yield' ? ' (' + sgn(x.diff, 2) + '%p)' : x.it.kind === 'vol' ? ' (' + sgn(x.diff, 2) + 'p)' : '') + '</span><b class="' + cls(x.pct) + '">' + sgn(x.pct, 2) + '%</b></div>';
     }).join('') + '</div>';
   }
   function visible() { return events.filter(function (e) { return (st.cat === 'all' || e.cat === st.cat) && e.imp >= st.imp; }); }
